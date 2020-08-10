@@ -63,7 +63,7 @@ dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized
 
 #Make sure all of your variables are numeric, for example, sex, shown below
 
-#"male": 1, "female": 0
+# "male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
 
 # Dep: 1, Health = 0 
