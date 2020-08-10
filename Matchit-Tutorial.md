@@ -29,7 +29,7 @@ C. a complex, 2 step match for **enriching a data set with imaging subjects**
 
 --------------------------------------------------
 
-#Libraries to include
+# Libraries to include
 
 library(MatchIt)
 library(visreg)
@@ -61,7 +61,7 @@ dataset = data.unmatched
 # Some preprocessing- grab some demographic features you'd like to check
 dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized, dep_binarized, unmatchedRows)
 
-#Make sure all of your variables are numeric, for example, sex, shown below
+# Make sure all of your variables are numeric, for example, sex, shown below
 
 # "male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
