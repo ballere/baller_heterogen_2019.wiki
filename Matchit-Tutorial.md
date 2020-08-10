@@ -52,7 +52,7 @@ library(plm)
 
 --------------------------------------------------
 
-#Set your unmatched data frame to your original data frame
+# Set your unmatched data frame to your original data frame
 
 data.unmatched = df
 data.unmatched$unmatchedRows =rownames(data.unmatched)
@@ -395,7 +395,7 @@ dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized
 # Dep: 1, Health = 0 
 dataset$dep_binarized = 1*(dataset$dep_binarized==1) 
 
-#"male": 1, "female": 0
+# "male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
 
 # Remove subjects with NA for maternal edu
