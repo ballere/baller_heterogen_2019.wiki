@@ -74,14 +74,14 @@ plot(dataset$age_in_years,jitter(dataset$medu1, factor=3), pch=c(15, 7, 18, 9), 
 
 legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "White, non-depressed", "White, depressed"),pch=c(15, 7, 18, 9), col=c(1,2,3,4))
 
-#starting the match (there are many distances we use, but mahalanobis seems to work for this, could also try method=exact if you want "perfection")
+# starting the match (there are many distances we use, but mahalanobis seems to work for this, could also try method=exact if you want "perfection")
 
 m_age.out <-matchit(dep_binarized ~ age_in_years, data=dataset, method="nearest", distance="mahalanobis")
 
-#plot 
+# plot 
 plot(m_age.out)
 
-#return the matched dataset 
+# return the matched dataset 
 m_age.data <- match.data(m_age.out)
 
 # Test for significant difference in age between groups - optional
@@ -99,7 +99,7 @@ saveRDS(data_age.matched, file = "whatever your filename is")
 
 ### Print a demographics table to check that your values are matched correctly
 
-#subset demographics
+# subset demographics
 listVars <- c("Race_binarized", "Sex", "Maternal Ed", "Age", "Depression") #Race 1 = caucasian, Maternal Ed = years, age = years, dep 1 = dep, 0 = non_dep
 #matched_versions <- c("data_all", "data_age", "data_sex", "data_medu", "data_race", "data_age_and_sex")
 matched_versions <- c("data_age")
@@ -109,23 +109,23 @@ for(vers in matched_versions) {
   demo_data.matched <- eval(parse(text=as.name(demo_string_to_eval)))
   names(demo_data.matched) <- c(listVars)
   
-  #Change categorical values to have names
+  # Change categorical values to have names
   demo_data.matched$Depression <- ifelse(demo_data.matched$Depression == 1, "Depressed", "Non-depressed")
   demo_data.matched$Race <- ifelse(demo_data.matched$Race == 1, "Caucasian", "Non-caucasian")
   demo_data.matched$Sex <- ifelse(demo_data.matched$Sex == 1, "Male", "Female")
   
-  #make variable list
+  # make variable list
   table_titles <- c("Non-depressed", "Depressed", "P-value")
   
-  #Define Categorical Variables
+  # Define Categorical Variables
   cat_variables <- c("Race", "Depression", "Sex")
   
-  #create demographics table
+  # create demographics table
   demo_data.matched_table <- CreateTableOne(vars = listVars, data = demo_data.matched, factorVars = cat_variables, strata = c("Depression"))
   print(paste("Version matching on ", vers))
   print(demo_data.matched_table, showAllLevels = TRUE)
   
-  #rename the data***.matched to have an imaging end to it, so we can use it to combine
+  # rename the data***.matched to have an imaging end to it, so we can use it to combine
   rename_string_to_eval <- paste(vers, ".matched_imaging <- ", vers, ".matched", sep = "")
   eval(parse(text = as.name(rename_string_to_eval)))
 }
@@ -136,7 +136,7 @@ for(vers in matched_versions) {
 
 --------------------------------------------------
 
-#Set your unmatched data frame to your original data frame
+# Set your unmatched data frame to your original data frame
 
 data.unmatched = df
 data.unmatched$unmatchedRows =rownames(data.unmatched)
@@ -145,12 +145,12 @@ dataset = data.unmatched
 # Some preprocessing- grab some demographic features you'd like to check
 dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized, dep_binarized, unmatchedRows)
 
-#Make sure all of your variables are numeric, for example, sex, shown below
+# Make sure all of your variables are numeric, for example, sex, shown below
 
-#"male": 1, "female": 0
+# "male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
 
-#dataset = dplyr::filter(dataset, !is.na(group))
+# dataset = dplyr::filter(dataset, !is.na(group))
 # Dep: 1, Health = 0 
 dataset$dep_binarized = 1*(dataset$dep_binarized==1)
 
@@ -159,14 +159,14 @@ plot(dataset$age_in_years,jitter(dataset$medu1, factor=3), pch=c(15, 7, 18, 9), 
 
 legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "White, non-depressed", "White, depressed"),pch=c(15, 7, 18, 9), col=c(1,2,3,4))
 
-#starting the match (there are many distances we use, but mahalanobis seems to work for this, could also try method=exact if you want "perfection")
+# starting the match (there are many distances we use, but mahalanobis seems to work for this, could also try method=exact if you want "perfection")
 
 m_age_and_sex.out <-matchit(dep_binarized ~ age_in_years + sex, data=dataset, method="nearest", distance="mahalanobis")
 
-#plot
+# plot
 plot(m_age_and_sex.out)
 
-#return the matched dataset
+# return the matched dataset
 m_age_and_sex.data <- match.data(m_age_and_sex.out)
 
 # Test for significant difference in age between groups - optional
@@ -185,7 +185,7 @@ saveRDS(data_age_and_sex.matched, file = "whatever your filename is")
 
 ### Print a demographics table to check that your values are matched correctly
 
-#subset demographics
+# subset demographics
 listVars <- c("Race_binarized", "Sex", "Maternal Ed", "Age", "Depression") #Race 1 = caucasian, Maternal Ed = years, age = years, dep 1 = dep, 0 = non_dep
 #matched_versions <- c("data_all", "data_age", "data_sex", "data_medu", "data_race", "data_age_and_sex")
 matched_versions <- c("data_age", "data_age_and_sex")
@@ -195,23 +195,23 @@ for(vers in matched_versions) {
   demo_data.matched <- eval(parse(text=as.name(demo_string_to_eval)))
   names(demo_data.matched) <- c(listVars)
 
-  #Change categorical values to have names
+  # Change categorical values to have names
   demo_data.matched$Depression <- ifelse(demo_data.matched$Depression == 1, "Depressed", "Non-depressed")
   demo_data.matched$Race <- ifelse(demo_data.matched$Race == 1, "Caucasian", "Non-caucasian")
   demo_data.matched$Sex <- ifelse(demo_data.matched$Sex == 1, "Male", "Female")
 
-  #make variable list
+  # make variable list
   table_titles <- c("Non-depressed", "Depressed", "P-value")
 
-  #Define Categorical Variables
+  # Define Categorical Variables
   cat_variables <- c("Race", "Depression", "Sex")
 
-  #create demographics table
+  # create demographics table
   demo_data.matched_table <- CreateTableOne(vars = listVars, data = demo_data.matched, factorVars = cat_variables, strata = c("Depression"))
   print(paste("Version matching on ", vers))
   print(demo_data.matched_table, showAllLevels = TRUE)
 
-  #rename the data***.matched to have an imaging end to it, so we can use it to combine
+  # rename the data***.matched to have an imaging end to it, so we can use it to combine
   rename_string_to_eval <- paste(vers, ".matched_imaging <- ", vers, ".matched", sep = "")
   eval(parse(text = as.name(rename_string_to_eval)))
 }
@@ -236,8 +236,8 @@ Steps for this section:
 *of note, the rest of this script assumes that df is subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED
 
 --------------------------------------------------
-#########Let's start by matching only depressed people with imaging to controls with imaging###
-#This match tries 6 versions (matching on age+medu+race+sex, age alone, sex alone, medu alone, race alone, age_and_sex together
+######### Let's start by matching only depressed people with imaging to controls with imaging###
+# This match tries 6 versions (matching on age+medu+race+sex, age alone, sex alone, medu alone, race alone, age_and_sex together
 
 data.unmatched = subset_dep_or_no_psych_and_no_medicalratingExclude_DEPBINARIZED #(this was my df)
 data.unmatched$unmatchedRows =rownames(data.unmatched)
@@ -260,7 +260,7 @@ plot(dataset$age_in_years,jitter(dataset$medu1, factor=3), pch=c(15, 7, 18, 9), 
 
 legend("bottomright",c("Non-white, non-depressed", "Non-white, depressed", "White, non-depressed", "White, depressed"),pch=c(15, 7, 18, 9), col=c(1,2,3,4))
 
-#Will do a variety of matchings, using all variables combined, then age, sex, medu and race separately, than combinging age and sex 
+# Will do a variety of matchings, using all variables combined, then age, sex, medu and race separately, than combinging age and sex 
 m_all.out <-matchit(dep_binarized ~ age_in_years + race_binarized + medu1 + sex, data=dataset, method="nearest", distance="mahalanobis")
 m_age.out <-matchit(dep_binarized ~ age_in_years, data=dataset, method="nearest", distance="mahalanobis")
 m_sex.out <-matchit(dep_binarized ~ sex, data=dataset, method="nearest", distance="mahalanobis")
@@ -275,7 +275,7 @@ plot(m_medu.out)
 plot(m_race.out)
 plot(m_age_and_sex.out)
 
-#return the matched dataset 
+# return the matched dataset 
 m_all.data <- match.data(m_all.out)
 m_age.data <- match.data(m_age.out)
 m_sex.data <- match.data(m_sex.out)
@@ -337,10 +337,10 @@ saveRDS(data_age_and_sex.matched, file='your file')
 
 Demographic tables for matched imaging group
 ##############
-#Demo Tablets#
+# Demo Tablets#
 ##############
-#Make table 1 (demographics) for matched data
-#subset demographics
+# Make table 1 (demographics) for matched data
+# subset demographics
 listVars <- c("Race_binarized", "Sex", "Maternal Ed", "Age", "Depression") #Race 1 = caucasian, Maternal Ed = years, age = years, dep 1 = dep, 0 = non_dep
 matched_versions <- c("data_all", "data_age", "data_sex", "data_medu", "data_race", "data_age_and_sex")
 
