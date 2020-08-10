@@ -249,7 +249,7 @@ dataset = dplyr::select(dataset, sex, age_in_years, ageSq, medu1, race_binarized
 # Dep: 1, Health = 0 
 dataset$dep_binarized = 1*(dataset$dep_binarized==1) 
 
-#"male": 1, "female": 0
+# "male": 1, "female": 0
 dataset$sex = 1*(dataset$sex==1)
 
 # Remove subjects with NA for maternal edu
@@ -541,23 +541,23 @@ for(vers in matched_versions) {
   demo_data.matched <- eval(parse(text=as.name(demo_string_to_eval)))
   names(demo_data.matched) <- c(listVars)
   
-  #Change categorical values to have names
+  # Change categorical values to have names
   demo_data.matched$Depression <- ifelse(demo_data.matched$Depression == 1, "Depressed", "Non-depressed")
   demo_data.matched$Race <- ifelse(demo_data.matched$Race == 1, "Caucasian", "Non-caucasian")
   demo_data.matched$Sex <- ifelse(demo_data.matched$Sex == 1, "Male", "Female")
   
-  #make variable list
+  # make variable list
   table_titles <- c("Non-depressed", "Depressed", "P-value")
   
-  #Define Categorical Variables
+  # Define Categorical Variables
   cat_variables <- c("Race", "Depression", "Sex")
   
-  #create demographics table
+  # create demographics table
   demo_data.matched_table <- CreateTableOne(vars = listVars, data = demo_data.matched, factorVars = cat_variables, strata = c("Depression"))
   print(paste("Version matching on ", vers))
   print(demo_data.matched_table, showAllLevels = TRUE)
   
-  #rename the data***.matched to have a non-imaging end to it, so we can use it to combine
+  # rename the data***.matched to have a non-imaging end to it, so we can use it to combine
   rename_string_to_eval <- paste(vers, ".matched_non_imaging <- ", vers, ".matched", sep = "")
   eval(parse(text = as.name(rename_string_to_eval)))
   
